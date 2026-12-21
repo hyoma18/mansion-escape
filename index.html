@@ -17,11 +17,11 @@ main{max-width:1100px;margin:auto;padding:24px 18px}h1{font-weight:400;font-size
 .floor{position:absolute;bottom:0;width:100%;height:35%;background:repeating-linear-gradient(90deg,#281a20 0 3px,#54383a 4px 85px),repeating-linear-gradient(0deg,transparent 0 45px,#160f13 46px 49px);clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}
 .clock{position:absolute;left:16%;top:17%;width:90px;height:130px;border:7px ridge #a17a4a;border-radius:45% 45% 5px 5px;background:radial-gradient(circle at 50% 24%,#e2d2a9 0 25%,#31232a 26%);box-shadow:0 5px 15px #000}
 .paint{position:absolute;left:48%;top:20%;width:105px;height:120px;border:9px ridge #a17a4a;background:linear-gradient(140deg,#17252a,#53605a,#17191c);box-shadow:0 5px 12px #0008}
-.table{position:absolute;left:36%;bottom:20%;width:27%;height:13%;background:linear-gradient(#936044,#42282a);clip-path:polygon(0 0,100% 0,85% 100%,15% 100%)}
+.table{position:absolute;left:36%;bottom:20%;width:27%;height:13%;background:linear-gradient(#936044,#42282a);clip-path:polygon(0 0,100% 0,85% 100%,15% 100%)}\n.vase{position:absolute;left:8%;bottom:21%;width:54px;height:78px;background:linear-gradient(90deg,#342d39,#938078,#42313a);clip-path:polygon(40% 0,60% 0,65% 18%,85% 35%,100% 100%,0 100%,15% 35%,35% 18%);filter:drop-shadow(0 4px 5px #000)}\n.rug{position:absolute;left:27%;bottom:3%;width:48%;height:24%;background:repeating-linear-gradient(45deg,#512e32 0 8px,#6b4240 8px 12px);border:5px double #a17a4a;transform:perspective(120px) rotateX(18deg);opacity:.8}
 .door{position:absolute;right:12%;bottom:17%;width:20%;height:58%;border:9px ridge #a17a4a;background:linear-gradient(90deg,#24171a,#674034,#24171a);box-shadow:inset 0 0 0 5px #281a1e}
 .door:after{content:"";position:absolute;right:14%;top:50%;width:10px;height:10px;border-radius:50%;background:#e1bb70}
-.hot{position:absolute;background:#e5c78a12;border:1px dashed #e5c78a66;border-radius:5px;cursor:pointer}.hot:hover,.hot:focus-visible{background:#e5c78a40;border-color:#e5c78a;outline:none}
-.c{left:13%;top:14%;width:19%;height:45%}.p{left:45%;top:16%;width:18%;height:38%}.t{left:33%;bottom:14%;width:34%;height:27%}.d{right:8%;bottom:12%;width:28%;height:64%}
+.hot{position:absolute;background:transparent;border:0;border-radius:0;cursor:pointer;padding:0}.hot:hover{background:transparent;border:0}.hot:focus-visible{outline:2px solid #d8c18b;outline-offset:2px}
+.c{left:13%;top:14%;width:19%;height:45%}.p{left:45%;top:16%;width:18%;height:38%}.t{left:33%;bottom:14%;width:34%;height:27%}.d{right:8%;bottom:12%;width:28%;height:64%}.vase-hit{left:5%;bottom:16%;width:13%;height:25%}.rug-hit{left:25%;bottom:0;width:52%;height:28%}
 .label{position:absolute;bottom:10px;left:12px;background:#100d11c9;padding:7px 10px;font:12px system-ui;pointer-events:none}
 aside{background:linear-gradient(160deg,#211c23,#17151a);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:16px}
 .section{font:11px system-ui;color:var(--gold);letter-spacing:.15em;border-bottom:1px solid var(--line);padding-bottom:8px}
@@ -35,8 +35,8 @@ p{line-height:1.9;font-size:14px}.inventory{display:flex;flex-wrap:wrap;gap:6px;
 <body>
 <header><div><div class="brand">邸宅脱出</div><div class="sub">THE LAST ESTATE</div></div><button id="save">セーブ</button></header>
 <main><div class="sub">CHAPTER I / ROOM 01</div><h1>玄関ホール</h1><div class="desc">静まり返った屋敷。出口は目の前にある。</div>
-<div class="layout"><div class="scene" aria-label="玄関ホールの探索画面"><div class="wall"></div><div class="floor"></div><div class="clock"></div><div class="paint"></div><div class="table"></div><div class="door"></div>
-<button class="hot c" data-target="clock" aria-label="柱時計"></button><button class="hot p" data-target="painting" aria-label="絵画"></button><button class="hot t" data-target="desk" aria-label="テーブル"></button><button class="hot d" data-target="door" aria-label="玄関扉"></button><div class="label">気になる場所をクリックして調べる</div></div>
+<div class="layout"><div class="scene" aria-label="玄関ホールの探索画面"><div class="wall"></div><div class="floor"></div><div class="clock"></div><div class="paint"></div><div class="table"></div><div class="vase"></div><div class="rug"></div><div class="door"></div>
+<button class="hot c" data-target="clock" aria-label="柱時計"></button><button class="hot p" data-target="painting" aria-label="絵画"></button><button class="hot t" data-target="desk" aria-label="テーブル"></button><button class="hot d" data-target="door" aria-label="玄関扉"></button><button class="hot vase-hit" data-target="vase" aria-label="花瓶"></button><button class="hot rug-hit" data-target="rug" aria-label="敷物"></button><div class="label">気になる場所をクリックして調べる</div></div>
 <aside><section><div class="section">記録 / RECORD</div><p id="story">目を覚ますと、見知らぬ屋敷の玄関にいた。重厚な扉には鍵がかかっている。どこかで小さな機械音が聞こえる。</p></section>
 <section><div class="section">所持品 / INVENTORY</div><div class="inventory" id="items">まだ何も持っていない</div></section>
 <div class="controls"><button id="hint">ヒント</button><button id="memo">メモ帳</button><button id="load">ロード</button><button id="reset">最初から</button></div></aside></div></main>
