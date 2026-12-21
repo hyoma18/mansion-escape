@@ -10,7 +10,7 @@
 aside{background:linear-gradient(160deg,#211c23,#17151a);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:16px}.section{font:11px system-ui;color:var(--gold);letter-spacing:.15em;border-bottom:1px solid var(--line);padding-bottom:8px}p{line-height:1.9;font-size:14px}.inventory{display:flex;flex-wrap:wrap;gap:6px;min-height:45px}.item,button{cursor:pointer;background:#332832;color:#eee;border:1px solid #66505b;border-radius:5px;padding:9px}.item.selected{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}.controls{display:grid;grid-template-columns:1fr 1fr;gap:7px}.controls button{font:12px system-ui}.modal{display:none;position:fixed;inset:0;background:#000c;place-items:center;padding:15px;z-index:4}.modal.show{display:grid}.dialog{width:min(460px,100%);background:#241e26;border:1px solid #b08b58;border-radius:8px;padding:22px;box-shadow:0 20px 60px #000}.dialog h2{color:#e2c18a;font-weight:400;margin-top:0}.dialog input{width:100%;padding:12px;font-size:22px;text-align:center;letter-spacing:8px;background:#100e12;color:white;border:1px solid #80636b}.row{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.gold{background:#8b6843!important}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#332832;padding:10px 16px;border:1px solid #b08b58;border-radius:6px;opacity:0;transition:.2s;z-index:8}.toast.show{opacity:1}
 @media(max-width:740px){.layout{grid-template-columns:1fr}.scene{height:clamp(340px,75vw,470px)}aside{display:grid;grid-template-columns:1fr 1fr;gap:12px}.controls{grid-column:1/-1}.clock{transform:scale(.8);transform-origin:top left}.paint{transform:scale(.8);transform-origin:top left}}
 </style></head><body>
-<header><div><div class="brand">邸宅脱出</div><div class="sub">THE LAST ESTATE</div><div class="version">VERSION 1.0.8 <span>更新 2026.12.21 / 強制デバッグ表示</span></div></div><button id="save">セーブ</button></header>
+<header><div><div class="brand">邸宅脱出</div><div class="sub">THE LAST ESTATE</div><div class="version">VERSION 1.0.9 <span>更新 2026.12.21 / JavaScriptエラー修正</span></div></div><button id="save">セーブ</button></header>
 <main><div class="sub" id="chapter">CHAPTER I / ROOM 01</div><h1 id="roomTitle">玄関ホール</h1><div class="desc" id="roomDesc">静まり返った屋敷。出口は目の前にある。</div>
 <div class="layout"><div class="scene hall" id="scene"><div class="wall"></div><div class="floor"></div>
 <div id="hallArt"><div class="clock"></div><div class="paint"></div><div class="win-art"></div><div class="desk"></div><div class="vase"></div><div class="rug"></div><div class="door"></div></div>
@@ -29,22 +29,28 @@ hs.forEach(([target,cls,label])=>{let b=document.createElement("button");b.class
 function modal(title,html,actions=[["閉じる",null]]){$("title").textContent=title;$("body").innerHTML=html;$("buttons").innerHTML="";actions.forEach(([label,fn],i)=>{let b=document.createElement("button");b.textContent=label;if(i===0)b.className="gold";b.onclick=()=>{if(fn)fn();$("modal").classList.remove("show")};$("buttons").append(b)});$("modal").classList.add("show")}
 function note(t){if(!s.notes.includes(t))s.notes.push(t)}
 function inspect(t){
-if(s.room===1){
- if(t==="clock")modal("古い柱時計","時計は<strong>8時25分</strong>で止まっている。文字盤の下には「短い針が示す数を先に。長い針が示す数を後に」と刻まれている。",[[ "時刻を記録",()=>{note("玄関の柱時計：8時25分（短針が先、長針が後）。");$("story").textContent="止まった時計は8時25分。時刻をメモした。"}],["閉じる",null]]);
- if(t==="painting")modal("壁の絵画","額縁の裏に紙片がある。<p>「この屋敷では、時が扉を開く。数字は四桁。足りない桁は、静寂で満たせ。」</p>",[["紙片を記録",()=>{note("絵画の裏：「時が扉を開く。数字は四桁。足りない桁は静寂で満たせ。」");$("story").textContent="絵画の裏から紙片を見つけた。時計と関係がありそうだ。"}],["閉じる",null]]);
- if(t==="desk"){if(s.drawer)return modal("小さなテーブル","引き出しは空になっている。");modal("小さなテーブル","四桁の数字錠がついている。<p><input id='code' maxlength='4' inputmode='numeric' placeholder='・・・・' aria-label='暗証番号'></p>",[["解錠",()=>{if($("code")?.value==="0825"){s.drawer=true;s.items.push("真鍮の鍵");note("引き出しの暗証番号：0825");$("story").textContent="引き出しが開いた。中には真鍮の鍵があった。";render();say("真鍮の鍵を手に入れた");}else say("違うようだ。手掛かりを見直そう。");}],["閉じる",null]])}
- if(t==="door"){if(s.selected==="真鍮の鍵"){modal("玄関扉","鍵が回り、扉の向こうに回廊が現れた。外へ出る扉ではない。屋敷はまだ先へ続いている。",[["図書室へ進む",()=>{s.room=2;s.enteredLibrary=true;s.selected="";$("story").textContent="回廊の先には忘れられた図書室があった。玄関で見た時刻が、なぜか頭から離れない。";render();}],["閉じる",null]])}else modal("玄関扉","大きな扉には鍵がかかっている。鍵穴が見える。鍵が必要だ。")}
- if(t==="vase")modal("古い花瓶","花瓶の中は空だ。底には乾いた埃が積もっている。");
-  if(t==="window")modal("窓","窓には鍵がかかっている。外は深い霧に包まれ、景色は見えない。窓枠の隅に、小さな傷がいくつも並んでいる。");
- if(t==="rug")modal("赤い敷物","複雑な模様は左右対称だ。端に小さく「1842」と刺繍されている。意味ありげだが、これだけでは何も分からない。");
-}else{
- if(t==="books")modal("本棚","背表紙には題名のない本が並ぶ。ある棚だけ、背表紙に奇妙な数字がある。<p>「1842」</p> <p>別の本には「順序を逆にせよ」と書かれている。どちらも目録の記載とは一致しない。</p>");
- if(t==="catalog"){if(s.librarySolved)return modal("古い目録台","目録台の奥に隠し通路が開いている。黒い栞だけが残されている。");modal("古い目録台","開かれた目録には、司書の走り書きがある。<p>「玄関の時計を思い出せ。図書室では<strong>分を先に、時を後に</strong>。四桁をそのまま鍵にせよ。」</p><p>ページの隅には「1842は蔵書整理番号」とある。</p><p><input id=\"libraryCode\" maxlength=\"4\" inputmode=\"numeric\" placeholder=\"・・・・\" aria-label=\"図書室の暗証番号\"></p>",[["記録して解錠",()=>{note("図書室の目録：玄関の時計の時刻を使い、分を先・時を後に並べる。1842は蔵書整理番号。");if($("libraryCode")?.value==="2508"){s.librarySolved=true;s.items.push("黒い栞");note("図書室の暗証番号：2508。黒い栞を入手。");$("story").textContent="目録台の奥で仕掛けが動き、壁の一部が開いた。黒い栞を手に入れた。第二の部屋を突破した。";render();say("第二ステージ クリア！");}else{$("story").textContent="目録の内容を記録した。暗証番号はまだ違うようだ。";say("鍵は開かない。時刻の順序を考え直そう。");}}],["閉じる",null]])}}
- if(t==="globe")modal("古い地球儀","地球儀は少し傾いている。台座には「北を向くものが、いつも正しいとは限らない」と刻まれている。地理の謎だろうか。");
- if(t==="back")modal("回廊","玄関ホールへ戻ることができる。",[[ "玄関ホールへ戻る",()=>{s.room=1;render()}],["閉じる",null]]);
- if(t==="books"||t==="catalog"){/* inspect clues only */}
- if(t==="catalog"&&s.selected==="真鍮の鍵"){} 
-}
+ if(s.room===1){
+  if(t==="clock"){modal("古い柱時計","時計は<strong>8時25分</strong>で止まっている。文字盤の下には「短い針が示す数を先に。長い針が示す数を後に」と刻まれている。", [["時刻を記録",()=>{note("玄関の柱時計：8時25分（短針が先、長針が後）。");$("story").textContent="止まった時計は8時25分。時刻をメモした。";}],["閉じる",null]]);return;}
+  if(t==="painting"){modal("壁の絵画","額縁の裏に紙片がある。<p>「この屋敷では、時が扉を開く。数字は四桁。足りない桁は、静寂で満たせ。」</p>",[["紙片を記録",()=>{note("絵画の裏：「時が扉を開く。数字は四桁。足りない桁は静寂で満たせ。」");$("story").textContent="絵画の裏から紙片を見つけた。時計と関係がありそうだ。";}],["閉じる",null]]);return;}
+  if(t==="desk"){
+   if(s.drawer){modal("小さなテーブル","引き出しは空になっている。");return;}
+   modal("小さなテーブル","四桁の数字錠がついている。<p><input id='code' maxlength='4' inputmode='numeric' placeholder='・・・・' aria-label='暗証番号'></p>",[["解錠",()=>{if($("code")?.value==="0825"){s.drawer=true;s.items.push("真鍮の鍵");note("引き出しの暗証番号：0825");$("story").textContent="引き出しが開いた。中には真鍮の鍵があった。";render();say("真鍮の鍵を手に入れた");}else{say("違うようだ。手掛かりを見直そう。");}}],["閉じる",null]]);return;
+  }
+  if(t==="door"){
+   if(s.selected==="真鍮の鍵"){modal("玄関扉","鍵が回り、扉の向こうに回廊が現れた。外へ出る扉ではない。屋敷はまだ先へ続いている。",[["図書室へ進む",()=>{s.room=2;s.enteredLibrary=true;s.selected="";$("story").textContent="回廊の先には忘れられた図書室があった。玄関で見た時刻が、なぜか頭から離れない。";render();}],["閉じる",null]]);}else{modal("玄関扉","大きな扉には鍵がかかっている。鍵穴が見える。鍵が必要だ。");}return;
+  }
+  if(t==="vase"){modal("古い花瓶","花瓶の中は空だ。底には乾いた埃が積もっている。");return;}
+  if(t==="window"){modal("窓","窓には鍵がかかっている。外は深い霧に包まれ、景色は見えない。窓枠の隅に、小さな傷がいくつも並んでいる。");return;}
+  if(t==="rug"){modal("赤い敷物","複雑な模様は左右対称だ。端に小さく「1842」と刺繍されている。意味ありげだが、これだけでは何も分からない。");return;}
+ }else{
+  if(t==="books"){modal("本棚","背表紙には題名のない本が並ぶ。ある棚だけ、背表紙に奇妙な数字がある。<p>「1842」</p><p>別の本には「順序を逆にせよ」と書かれている。どちらも目録の記載とは一致しない。</p>");return;}
+  if(t==="catalog"){
+   if(s.librarySolved){modal("古い目録台","目録台の奥に隠し通路が開いている。黒い栞だけが残されている。");return;}
+   modal("古い目録台","開かれた目録には、司書の走り書きがある。<p>「玄関の時計を思い出せ。図書室では<strong>分を先に、時を後に</strong>。四桁をそのまま鍵にせよ。」</p><p>ページの隅には「1842は蔵書整理番号」とある。</p><p><input id=\"libraryCode\" maxlength=\"4\" inputmode=\"numeric\" placeholder=\"・・・・\" aria-label=\"図書室の暗証番号\"></p>",[["記録して解錠",()=>{note("図書室の目録：玄関の時計の時刻を使い、分を先・時を後に並べる。1842は蔵書整理番号。");if($("libraryCode")?.value==="2508"){s.librarySolved=true;s.items.push("黒い栞");note("図書室の暗証番号：2508。黒い栞を入手。");$("story").textContent="目録台の奥で仕掛けが動き、壁の一部が開いた。黒い栞を手に入れた。第二の部屋を突破した。";render();say("第二ステージ クリア！");}else{$("story").textContent="目録の内容を記録した。暗証番号はまだ違うようだ。";say("鍵は開かない。時刻の順序を考え直そう。");}}],["閉じる",null]]);return;
+  }
+  if(t==="globe"){modal("古い地球儀","地球儀は少し傾いている。台座には「北を向くものが、いつも正しいとは限らない」と刻まれている。地理の謎だろうか。");return;}
+  if(t==="back"){modal("回廊","玄関ホールへ戻ることができる。",[["玄関ホールへ戻る",()=>{s.room=1;render();}],["閉じる",null]]);return;}
+ }
 }
 function hint(){let room=s.room;s.hints[room]=Math.min(3,s.hints[room]+1);let h=room===1?["時計と絵画を調べよう。","時計の時刻を四桁にする。","答えは0825。"]:["玄関ホールの時計の時刻を使う。","目録は「分を先、時を後」と言っている。","8時25分を入れ替える。暗証番号は2508。"];modal("ヒント "+s.hints[room]+"/3","<p>"+h[s.hints[room]-1]+"</p>")}
 $("hint").onclick=hint;$("memo").onclick=()=>modal("メモ帳",s.notes.length?"<p>"+s.notes.map(x=>"・"+x).join("<br>")+"</p>":"<p>まだ記録はありません。</p>");
