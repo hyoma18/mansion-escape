@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111014">
+<title>邸宅脱出 — 第一章 玄関ホール</title>
+<style>
+:root{color-scheme:dark;--gold:#c7a66a;--panel:#211c23;--line:#594750}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#382832,#111014 65%);color:#eee8df;font-family:Georgia,"Yu Mincho",serif}
+header{padding:18px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:21px;letter-spacing:.12em}.sub{font:11px system-ui;color:var(--gold);letter-spacing:.18em}
+main{max-width:1100px;margin:auto;padding:24px 18px}h1{font-weight:400;font-size:30px;margin:8px 0}.desc{color:#bdb1b5;font:13px system-ui}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:14px;margin-top:20px}
+.scene{height:clamp(350px,52vw,560px);position:relative;overflow:hidden;border:8px ridge #70513e;border-radius:8px;background:linear-gradient(#211921 0 10%,#594047 10% 66%,#21171d 66%);box-shadow:0 18px 50px #0009}
+.wall{position:absolute;inset:10% 8% 30%;background:linear-gradient(90deg,#39272d,#69474b,#39272d);border:12px solid #24191e;box-shadow:inset 0 0 40px #160f14}
+.floor{position:absolute;bottom:0;width:100%;height:35%;background:repeating-linear-gradient(90deg,#281a20 0 3px,#54383a 4px 85px),repeating-linear-gradient(0deg,transparent 0 45px,#160f13 46px 49px);clip-path:polygon(15% 0,85% 0,100% 100%,0 100%)}
+.clock{position:absolute;left:16%;top:17%;width:90px;height:130px;border:7px ridge #a17a4a;border-radius:45% 45% 5px 5px;background:radial-gradient(circle at 50% 24%,#e2d2a9 0 25%,#31232a 26%);box-shadow:0 5px 15px #000}
+.paint{position:absolute;left:48%;top:20%;width:105px;height:120px;border:9px ridge #a17a4a;background:linear-gradient(140deg,#17252a,#53605a,#17191c);box-shadow:0 5px 12px #0008}
+.table{position:absolute;left:36%;bottom:20%;width:27%;height:13%;background:linear-gradient(#936044,#42282a);clip-path:polygon(0 0,100% 0,85% 100%,15% 100%)}
+.door{position:absolute;right:12%;bottom:17%;width:20%;height:58%;border:9px ridge #a17a4a;background:linear-gradient(90deg,#24171a,#674034,#24171a);box-shadow:inset 0 0 0 5px #281a1e}
+.door:after{content:"";position:absolute;right:14%;top:50%;width:10px;height:10px;border-radius:50%;background:#e1bb70}
+.hot{position:absolute;background:#e5c78a12;border:1px dashed #e5c78a66;border-radius:5px;cursor:pointer}.hot:hover,.hot:focus-visible{background:#e5c78a40;border-color:#e5c78a;outline:none}
+.c{left:13%;top:14%;width:19%;height:45%}.p{left:45%;top:16%;width:18%;height:38%}.t{left:33%;bottom:14%;width:34%;height:27%}.d{right:8%;bottom:12%;width:28%;height:64%}
+.label{position:absolute;bottom:10px;left:12px;background:#100d11c9;padding:7px 10px;font:12px system-ui;pointer-events:none}
+aside{background:linear-gradient(160deg,#211c23,#17151a);border:1px solid var(--line);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:16px}
+.section{font:11px system-ui;color:var(--gold);letter-spacing:.15em;border-bottom:1px solid var(--line);padding-bottom:8px}
+p{line-height:1.9;font-size:14px}.inventory{display:flex;flex-wrap:wrap;gap:6px;min-height:45px}.item,button{cursor:pointer;background:#332832;color:#eee;border:1px solid #66505b;border-radius:5px;padding:9px}.item.selected{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:7px}.controls button{font:12px system-ui}
+.modal{display:none;position:fixed;inset:0;background:#000c;place-items:center;padding:15px;z-index:4}.modal.show{display:grid}.dialog{width:min(460px,100%);background:#241e26;border:1px solid #b08b58;border-radius:8px;padding:22px;box-shadow:0 20px 60px #000}.dialog h2{color:#e2c18a;font-weight:400;margin-top:0}.dialog input{width:100%;padding:12px;font-size:22px;text-align:center;letter-spacing:8px;background:#100e12;color:white;border:1px solid #80636b}.row{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.gold{background:#8b6843!important}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#332832;padding:10px 16px;border:1px solid #b08b58;border-radius:6px;opacity:0;transition:.2s;z-index:8}
+.toast.show{opacity:1}
+@media(max-width:740px){.layout{grid-template-columns:1fr}.scene{height:clamp(340px,75vw,470px)}aside{display:grid;grid-template-columns:1fr 1fr;gap:12px}.controls{grid-column:1/-1}.clock{transform:scale(.8);transform-origin:top left}.paint{transform:scale(.8);transform-origin:top left}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">邸宅脱出</div><div class="sub">THE LAST ESTATE</div></div><button id="save">セーブ</button></header>
+<main><div class="sub">CHAPTER I / ROOM 01</div><h1>玄関ホール</h1><div class="desc">静まり返った屋敷。出口は目の前にある。</div>
+<div class="layout"><div class="scene" aria-label="玄関ホールの探索画面"><div class="wall"></div><div class="floor"></div><div class="clock"></div><div class="paint"></div><div class="table"></div><div class="door"></div>
+<button class="hot c" data-target="clock" aria-label="柱時計"></button><button class="hot p" data-target="painting" aria-label="絵画"></button><button class="hot t" data-target="desk" aria-label="テーブル"></button><button class="hot d" data-target="door" aria-label="玄関扉"></button><div class="label">気になる場所をクリックして調べる</div></div>
+<aside><section><div class="section">記録 / RECORD</div><p id="story">目を覚ますと、見知らぬ屋敷の玄関にいた。重厚な扉には鍵がかかっている。どこかで小さな機械音が聞こえる。</p></section>
+<section><div class="section">所持品 / INVENTORY</div><div class="inventory" id="items">まだ何も持っていない</div></section>
+<div class="controls"><button id="hint">ヒント</button><button id="memo">メモ帳</button><button id="load">ロード</button><button id="reset">最初から</button></div></aside></div></main>
+<div class="modal" id="modal"><div class="dialog"><h2 id="title"></h2><div id="body"></div><div class="row" id="buttons"></div></div></div><div class="toast" id="toast"></div>
+<script>
+const fresh=()=>({items:[],selected:"",drawer:false,escaped:false,hints:0,notes:[]});let s=fresh();const $=id=>document.getElementById(id);
+function say(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2100)}
+function render(){$("items").innerHTML="";if(!s.items.length)$("items").textContent="まだ何も持っていない";s.items.forEach(x=>{let b=document.createElement("button");b.className="item "+(s.selected===x?"selected":"");b.textContent=x;b.onclick=()=>{s.selected=s.selected===x?"":x;render()};$("items").append(b)})}
+function modal(title,html,actions=[["閉じる",null]]){$("title").textContent=title;$("body").innerHTML=html;$("buttons").innerHTML="";actions.forEach(([label,fn],i)=>{let b=document.createElement("button");b.textContent=label;if(i===0)b.className="gold";b.onclick=()=>{if(fn)fn();$("modal").classList.remove("show")};$("buttons").append(b)});$("modal").classList.add("show")}
+function inspect(t){
+ if(t==="clock")modal("古い柱時計","時計は<strong>8時25分</strong>で止まっている。文字盤の下に刻まれた文字がある。<p style='color:#d1ad70'>「短い針が示す数を先に。長い針が示す数を後に。」</p>");
+ if(t==="painting")modal("壁の絵画","額縁の裏に紙片が挟まっている。<p>「この屋敷では、時が扉を開く。数字は四桁。足りない桁は、静寂で満たせ。」</p>",[["紙片を記録",()=>{s.notes.push("絵画の裏：時が扉を開く。数字は四桁。足りない桁は静寂で満たせ。");$("story").textContent="絵画の裏から暗号の手掛かりを見つけた。時計の数字が関係しているようだ。"}],["閉じる",null]]);
+ if(t==="desk"){if(s.drawer)return modal("テーブル","引き出しは空になっている。");modal("小さなテーブル","四桁の数字錠がついている。<p><input id='code' maxlength='4' inputmode='numeric' placeholder='・・・・' aria-label='暗証番号'></p>",[["解錠",()=>{if($("code")?.value==="0825"){s.drawer=true;s.items.push("真鍮の鍵");s.notes.push("引き出しの暗証番号：0825");$("story").textContent="引き出しが開いた。中には真鍮の鍵があった。";render();say("正解！真鍮の鍵を手に入れた");}else say("違うようだ。手掛かりを見直そう。");}],["閉じる",null]])}
+ if(t==="door"){if(s.escaped)return modal("玄関扉","扉の先には、まだ見ぬ屋敷の回廊が続いている。");if(s.selected==="真鍮の鍵")modal("玄関扉","真鍮の鍵が回り、重い扉が開いた。しかし、これは屋敷の出口ではない。奥へ続く回廊が現れた。",[["第一の扉を開ける",()=>{s.escaped=true;s.selected="";$("story").textContent="第一の扉を開けた。これは脱出ではない。屋敷の奥へ進むための入口だった……。";render();say("第一ステージ クリア！")}],["閉じる",null]]);else modal("玄関扉","大きな扉には鍵がかかっている。鍵穴が見える。鍵が必要だ。")}
+}
+document.querySelectorAll(".hot").forEach(b=>b.addEventListener("click",()=>inspect(b.dataset.target)));
+$("save").onclick=()=>{localStorage.setItem("mansionEscapeSave",JSON.stringify(s));say("セーブしました")};
+$("load").onclick=()=>{let v=localStorage.getItem("mansionEscapeSave");if(!v)return say("セーブデータがありません");s=JSON.parse(v);render();say("ロードしました")};
+$("reset").onclick=()=>{if(confirm("進行状況を消して最初からやり直しますか？")){s=fresh();localStorage.removeItem("mansionEscapeSave");$("story").textContent="目を覚ますと、見知らぬ屋敷の玄関にいた。重厚な扉には鍵がかかっている。";render()}};
+$("hint").onclick=()=>{s.hints=Math.min(3,s.hints+1);const h=["まずは柱時計と絵画を調べよう。","時計の時刻と、絵画の裏の紙片を組み合わせよう。","短針は8、長針は25分。時を二桁にして四桁にすると0825。"];modal("ヒント "+s.hints+"/3","<p>"+h[s.hints-1]+"</p>")};
+$("memo").onclick=()=>modal("メモ帳",s.notes.length?"<p>"+s.notes.map(x=>"・"+x).join("<br>")+"</p>":"<p>まだ記録はありません。</p>");
+render();
+</script></body></html>
