@@ -142,8 +142,18 @@ aside{background:linear-gradient(160deg,#211c23,#17151a);border:1px solid var(--
 .hall .rh{left:37%;bottom:0;width:63%;height:24%}
 .hall .w{left:77%;top:48%;width:18%;height:38%}
 
+
+/* Fix: remove the old generated wall/ceiling overlays that covered the uploaded image */
+.scene.hall>.wall,.scene.hall>.floor{display:none!important}
+#hallArt{z-index:1!important;background-position:center!important;background-size:100% 100%!important;background-repeat:no-repeat!important}
+#hallArt:before,#hallArt:after{content:none!important;display:none!important}
+#hotspots{z-index:20!important}
+#hotspots .hot{background:transparent!important}
+#hotspots .hot:hover{background:rgba(255,255,255,.08)!important}
+#hotspots .hot:focus-visible{outline:2px solid #c7a66a!important}
+
 </style></head><body>
-<header><div><div class="brand">邸宅脱出</div><div class="sub">THE LAST ESTATE</div><div class="version">VERSION 1.2.0 <span>更新 2026.12.28 / 玄関を参考画像に置換</span></div></div><button id="save">セーブ</button></header>
+<header><div><div class="brand">邸宅脱出</div><div class="sub">THE LAST ESTATE</div><div class="version">VERSION 1.2.1 <span>更新 2026.12.28 / 旧背景レイヤーを除去</span></div></div><button id="save">セーブ</button></header>
 <main><div class="sub" id="chapter">CHAPTER I / ROOM 01</div><h1 id="roomTitle">玄関ホール</h1><div class="desc" id="roomDesc">静まり返った屋敷。出口は目の前にある。</div>
 <div class="layout"><div class="scene hall" id="scene"><div class="wall"></div><div class="floor"></div>
 <div id="hallArt" class="entry-art" aria-label="新しい玄関ホール"></div>
