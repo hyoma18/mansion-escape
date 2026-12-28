@@ -185,8 +185,68 @@ aside{background:linear-gradient(160deg,#211c23,#17151a);border:1px solid var(--
   box-shadow:inset 0 12px 18px rgba(55,35,22,.25),0 -4px 0 rgba(89,59,35,.75);
 }
 
+
+/* Smartphone portrait layout — v1.2.4 */
+@media (max-width: 740px) {
+  html, body { width:100%; min-height:100%; overflow-x:hidden; }
+  body { font-family:system-ui,"Yu Gothic",sans-serif; }
+  header {
+    min-height:58px; padding:10px 14px; gap:10px;
+    align-items:center; position:relative;
+  }
+  .brand { font-size:18px; letter-spacing:.08em; }
+  .sub { font-size:9px; }
+  .version { font-size:9px; line-height:1.5; }
+  header > button { flex:0 0 auto; padding:9px 13px; font-size:13px; }
+  main { width:100%; max-width:none; padding:16px 12px 28px; }
+  h1 { font-size:24px; margin:6px 0; }
+  .desc { font-size:12px; line-height:1.6; }
+  .layout { display:flex; flex-direction:column; gap:12px; margin-top:14px; }
+  #scene {
+    width:100%; height:clamp(340px, 112vw, 520px);
+    min-height:340px; max-height:58svh; flex:none;
+    border-width:5px; border-radius:6px;
+    touch-action:pan-y;
+  }
+  #hallArt, #libraryArt { position:absolute; inset:0; }
+  #hotspots { position:absolute; inset:0; }
+  #hotspots .hot {
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .label { font-size:10px; bottom:7px; left:7px; padding:5px 7px; }
+  aside {
+    display:flex; flex-direction:column; gap:11px;
+    width:100%; padding:13px; border-radius:7px;
+  }
+  aside section { min-width:0; }
+  .section { font-size:10px; padding-bottom:6px; }
+  aside p { margin:8px 0 2px; font-size:13px; line-height:1.75; }
+  .inventory { min-height:38px; gap:7px; }
+  .item, button { min-height:42px; font-size:13px; touch-action:manipulation; }
+  .controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; width:100%; }
+  .controls button { min-height:44px; font-size:13px; }
+  .modal { padding:12px; padding-bottom:max(12px,env(safe-area-inset-bottom)); }
+  .dialog { width:min(460px,100%); max-height:82svh; overflow:auto; padding:18px 15px; }
+  .dialog h2 { font-size:20px; }
+  .dialog p { font-size:14px; }
+  .dialog input { font-size:20px; min-height:46px; }
+  .row { flex-wrap:wrap; gap:8px; }
+  .row button { flex:1 1 auto; }
+  .toast { bottom:max(14px,env(safe-area-inset-bottom)); width:max-content; max-width:90vw; text-align:center; font-size:12px; }
+}
+@media (max-width:380px) {
+  main { padding-left:9px; padding-right:9px; }
+  #scene { height:clamp(330px,112vw,480px); }
+  .brand { font-size:16px; }
+  .version { letter-spacing:0; }
+}
+@media (max-width:740px) and (orientation:landscape) {
+  #scene { max-height:68svh; height:68svh; }
+}
+
 </style></head><body>
-<header><div><div class="brand">邸宅脱出</div><div class="sub">THE LAST ESTATE</div><div class="version">VERSION 1.2.3 <span>更新 2026.12.28 / 木の床を室内まで延長</span></div></div><button id="save">セーブ</button></header>
+<header><div><div class="brand">邸宅脱出</div><div class="sub">THE LAST ESTATE</div><div class="version">VERSION 1.2.4 <span>更新 2026.12.28 / スマホ縦画面対応</span></div></div><button id="save">セーブ</button></header>
 <main><div class="sub" id="chapter">CHAPTER I / ROOM 01</div><h1 id="roomTitle">玄関ホール</h1><div class="desc" id="roomDesc">静まり返った屋敷。出口は目の前にある。</div>
 <div class="layout"><div class="scene hall" id="scene"><div class="wall"></div><div class="floor"></div>
 <div id="hallArt" class="entry-art" aria-label="新しい玄関ホール"></div>
