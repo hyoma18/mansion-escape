@@ -152,8 +152,27 @@ aside{background:linear-gradient(160deg,#211c23,#17151a);border:1px solid var(--
 #hotspots .hot:hover{background:rgba(255,255,255,.08)!important}
 #hotspots .hot:focus-visible{outline:2px solid #c7a66a!important}
 
+
+/* Development hitbox view: translucent red overlays show every clickable region */
+#hotspots .hot{
+  background:rgba(255,0,0,.34)!important;
+  border:2px solid rgba(220,0,0,.9)!important;
+  box-sizing:border-box!important;
+  color:transparent!important;
+  opacity:1!important;
+}
+/* Entrance hitboxes aligned to the replacement foyer image */
+.hall .c{left:23%;top:9%;width:10%;height:20%}
+.hall .p{left:7%;top:4%;width:10%;height:43%}
+.hall .t{left:0;top:43%;width:30%;height:49%;bottom:auto}
+.hall .d{left:35%;top:3%;width:41%;height:70%;right:auto;bottom:auto}
+.hall .vh{left:17%;top:27%;width:9%;height:25%;bottom:auto}
+.hall .rh{left:20%;bottom:10%;width:73%;height:20%}
+.hall .w{left:76%;top:42%;width:15%;height:37%;right:auto}
+#hallArt{image-rendering:auto}
+
 </style></head><body>
-<header><div><div class="brand">邸宅脱出</div><div class="sub">THE LAST ESTATE</div><div class="version">VERSION 1.2.1 <span>更新 2026.12.28 / 旧背景レイヤーを除去</span></div></div><button id="save">セーブ</button></header>
+<header><div><div class="brand">邸宅脱出</div><div class="sub">THE LAST ESTATE</div><div class="version">VERSION 1.2.2 <span>更新 2026.12.28 / 赤いクリック範囲を表示</span></div></div><button id="save">セーブ</button></header>
 <main><div class="sub" id="chapter">CHAPTER I / ROOM 01</div><h1 id="roomTitle">玄関ホール</h1><div class="desc" id="roomDesc">静まり返った屋敷。出口は目の前にある。</div>
 <div class="layout"><div class="scene hall" id="scene"><div class="wall"></div><div class="floor"></div>
 <div id="hallArt" class="entry-art" aria-label="新しい玄関ホール"></div>
