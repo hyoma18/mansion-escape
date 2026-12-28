@@ -171,8 +171,22 @@ aside{background:linear-gradient(160deg,#211c23,#17151a);border:1px solid var(--
 .hall .w{left:76%;top:42%;width:15%;height:37%;right:auto}
 #hallArt{image-rendering:auto}
 
+
+/* Extend the warm wooden floor over the tiled shoe-entry area. */
+#hallArt:after{
+  content:""!important;display:block!important;
+  position:absolute;left:0;right:0;bottom:0;height:36%;
+  z-index:3;pointer-events:none;
+  clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);
+  background:
+    linear-gradient(180deg,rgba(76,48,27,.38) 0 2%,rgba(255,226,174,.18) 5%,transparent 24%),
+    repeating-linear-gradient(90deg,transparent 0 24.5%,rgba(91,54,27,.55) 24.8% 25.3%,rgba(236,190,125,.22) 25.5% 26%,transparent 26.2% 49.5%),
+    repeating-linear-gradient(0deg,#9d6938 0 3px,#c18a50 4px 21px,#d09a5c 22px 44px,#986338 45px 47px);
+  box-shadow:inset 0 12px 18px rgba(55,35,22,.25),0 -4px 0 rgba(89,59,35,.75);
+}
+
 </style></head><body>
-<header><div><div class="brand">邸宅脱出</div><div class="sub">THE LAST ESTATE</div><div class="version">VERSION 1.2.2 <span>更新 2026.12.28 / 赤いクリック範囲を表示</span></div></div><button id="save">セーブ</button></header>
+<header><div><div class="brand">邸宅脱出</div><div class="sub">THE LAST ESTATE</div><div class="version">VERSION 1.2.3 <span>更新 2026.12.28 / 木の床を室内まで延長</span></div></div><button id="save">セーブ</button></header>
 <main><div class="sub" id="chapter">CHAPTER I / ROOM 01</div><h1 id="roomTitle">玄関ホール</h1><div class="desc" id="roomDesc">静まり返った屋敷。出口は目の前にある。</div>
 <div class="layout"><div class="scene hall" id="scene"><div class="wall"></div><div class="floor"></div>
 <div id="hallArt" class="entry-art" aria-label="新しい玄関ホール"></div>
@@ -186,7 +200,7 @@ let s=fresh();const $=id=>document.getElementById(id);
 function say(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2100)}
 function render(){ $("items").innerHTML="";if(!s.items.length)$("items").textContent="まだ何も持っていない";s.items.forEach(x=>{let b=document.createElement("button");b.className="item "+(s.selected===x?"selected":"");b.textContent=x;b.onclick=()=>{s.selected=s.selected===x?"":x;render()};$("items").append(b)});showRoom()}
 function showRoom(){let lib=s.room===2;$("chapter").textContent=lib?"CHAPTER I / ROOM 02":"CHAPTER I / ROOM 01";$("roomTitle").textContent=lib?"忘れられた図書室":"玄関ホール";$("roomDesc").textContent=lib?"埃をかぶった本棚が壁一面に並ぶ。静寂の奥で、紙が擦れる音がした。":"静まり返った屋敷。出口は目の前にある。";$("scene").className="scene "+(lib?"library":"hall");$("hallArt").hidden=lib;$("libraryArt").hidden=!lib;const layer=$("hotspots");layer.innerHTML="";layer.style.cssText="position:absolute;inset:0;z-index:50;pointer-events:none;background:transparent;outline:none";let debug=document.getElementById("hitbox-debug");if(debug)debug.remove();
-let hs=lib?[["books","hotspot-books","本棚"],["catalog","cat","目録台"],["globe","gl","地球儀"],["back","back","回廊"]]:[["clock","c","壁のランプ"],["painting","p","鏡"],["desk","t","飾り棚"],["door","d","玄関扉"],["vase","vh","花瓶"],["rug","rh","床タイル"],["window","w","傘立て"]];
+let hs=lib?[["books","hotspot-books","本棚"],["catalog","cat","目録台"],["globe","gl","地球儀"],["back","back","回廊"]]:[["clock","c","壁のランプ"],["painting","p","鏡"],["desk","t","飾り棚"],["door","d","玄関扉"],["vase","vh","花瓶"],["rug","rh","室内への敷居"],["window","w","傘立て"]];
 hs.forEach(([target,cls,label])=>{let b=document.createElement("button");b.className="hot "+cls;b.dataset.target=target;b.setAttribute("aria-label",label);b.textContent=label;b.style.cssText="position:absolute;display:block;z-index:51;pointer-events:auto!important;background:transparent;border:0;color:transparent;font-size:0;padding:0;min-width:0;min-height:0;opacity:1;visibility:visible;";b.onclick=()=>inspect(target);layer.append(b)})}
 function modal(title,html,actions=[["閉じる",null]]){$("title").textContent=title;$("body").innerHTML=html;$("buttons").innerHTML="";actions.forEach(([label,fn],i)=>{let b=document.createElement("button");b.textContent=label;if(i===0)b.className="gold";b.onclick=()=>{if(fn)fn();$("modal").classList.remove("show")};$("buttons").append(b)});$("modal").classList.add("show")}
 function note(t){if(!s.notes.includes(t))s.notes.push(t)}
@@ -203,7 +217,7 @@ function inspect(t){
   }
   if(t==="vase"){modal("花瓶","飾り棚の上の花瓶には、小さな花が一輪だけ生けられている。");return;}
   if(t==="window"){modal("傘立て","傘立てには古びた傘が一本だけ差してある。持ち手に小さな傷が刻まれている。");return;}
-  if(t==="rug"){modal("床タイル","床のタイルは規則正しく並んでいる。扉の前だけ、目地の色が少し違っている。");return;}
+  if(t==="rug"){modal("室内への敷居","手前から続く木の床板が、奥へ向かって伸びている。ここは靴を置く土間ではなく、屋敷の室内へ続く床の境目のようだ。");return;}
  }else{
   if(t==="books"){modal("本棚","背表紙には題名のない本が並ぶ。ある棚だけ、背表紙に奇妙な数字がある。<p>「1842」</p><p>別の本には「順序を逆にせよ」と書かれている。どちらも目録の記載とは一致しない。</p>");return;}
   if(t==="catalog"){
