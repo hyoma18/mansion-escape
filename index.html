@@ -75,7 +75,7 @@ h1{font:500 clamp(19px,4vw,27px) Georgia,serif;letter-spacing:.08em;margin:5px 0
 <button class="hotspot" style="right:7%;top:38%;width:20%;height:29%" data-object="painting" aria-label="絵画"></button>
 <button class="hotspot" style="left:18%;bottom:0;width:65%;height:19%" data-object="rug" aria-label="敷物"></button>
 </div></div>
-<div class="hud"><div><div class="roomname" id="roomName">01 — 古びた図書室</div><div class="hint" id="roomHint">気になる場所をクリックして調べよう。</div></div><div class="progress" id="progress">手掛かり 0 / 5</div></div>
+<div class="hud"><div><div class="roomname" id="roomName">01 — 古びた図書室</div><div class="hint" id="roomHint">気になる場所をクリックして調べよう。</div></div><div style="display:flex;align-items:center;gap:8px"><div class="progress" id="progress">手掛かり 0 / 5</div><button class="smallbtn" id="puzzleBtn">謎に挑戦</button></div></div>
 <nav class="rooms" id="rooms" aria-label="部屋の移動"></nav>
 <section class="panel"><div class="panel-title">COLLECTED RECORDS / 記録</div><div class="clues" id="clues"><span class="hint">まだ記録はありません。</span></div></section>
 <div class="version">BUILD 0.2.0 · 新規制作版</div>
@@ -146,13 +146,14 @@ function inspect(key){
  if(item[2]){records.add(item[0]);renderRoom();}
  if(current===4&&key==="door"){$("submitBtn").hidden=false;$("answerArea").innerHTML='<input id="answerInput" inputmode="numeric" maxlength="4" placeholder="4桁の数字">';}
 }
+function challenge(){openDialog(current===4?"最後の謎":"部屋の謎",current===4?"屋敷で集めた記録を並べ、玄関の暗証番号を入力しよう。":"この部屋で見つけた手掛かりを整理して、4桁の答えを入力しよう。",true)}
 function submit(){
  const value=$("answerInput")?.value.trim();if(!value){$("feedback").textContent="数字を入力してね。";return}
  if(value!==roomData[current].code){$("feedback").textContent="違うようだ。手掛かりをもう一度調べよう。";return}
  if(current===4){solved=true;openDialog("脱出成功","玄関の大扉がゆっくりと開いた。\n霧の向こうに、外の世界が広がっている。\n\nTHE END — 脱出成功");$("submitBtn").hidden=true;return}
  unlocked=Math.max(unlocked,current+1);records.add(roomData[current].name+"の謎を解いた");closeDialog();renderRoom();openDialog("新しい部屋が開いた",roomData[current].name+"の扉が開いた。\n次の部屋へ進めるようになった。");
 }
-$("closeBtn").addEventListener("click",closeDialog);$("submitBtn").addEventListener("click",submit);$("resetBtn").addEventListener("click",()=>{if(confirm("進行状況をリセットして最初から始めますか？")){current=0;unlocked=0;records.clear();solved=false;renderRoom();closeDialog();}});
+$("puzzleBtn").addEventListener("click",challenge);$("closeBtn").addEventListener("click",closeDialog);$("submitBtn").addEventListener("click",submit);$("resetBtn").addEventListener("click",()=>{if(confirm("進行状況をリセットして最初から始めますか？")){current=0;unlocked=0;records.clear();solved=false;renderRoom();closeDialog();}});
 $("debugBtn").addEventListener("click",()=>{debug=!debug;$("debugBtn").textContent=debug?"範囲を隠す":"範囲確認";$("scene").classList.toggle("debug",debug)});
 $("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeDialog()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDialog();if(e.key==="Enter"&&$("modal").classList.contains("show")&&!$("submitBtn").hidden)submit()});
