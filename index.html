@@ -1,44 +1,161 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#11131a">
-  <title>新しいゲーム</title>
-  <style>
-    * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; }
-    body {
-      min-height: 100svh;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      color: #f4f0e8;
-      background: radial-gradient(ellipse at 50% 20%, #303747, #11131a 70%);
-      font-family: system-ui, "Yu Gothic", sans-serif;
-    }
-    main { width: min(100%, 760px); text-align: center; }
-    .eyebrow { color: #c7ad7b; letter-spacing: .24em; font-size: 11px; }
-    h1 { margin: 16px 0 10px; font-size: clamp(27px, 7vw, 46px); font-weight: 500; }
-    p { color: #c7c9cf; line-height: 1.9; font-size: 14px; }
-    .panel {
-      margin-top: 28px; padding: 26px 18px; border: 1px solid #596171;
-      background: #171c27cc; border-radius: 12px;
-    }
-    .status { color: #d9c18e; font-size: 13px; }
-    .version { margin-top: 28px; color: #818997; font-size: 11px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11131a">
+<title>邸宅脱出 - THE LAST ESTATE</title>
+<style>
+:root{color-scheme:dark;--gold:#c6a66b;--paper:#e9dfc8;--ink:#171714}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,"Yu Gothic",sans-serif;background:#101218;color:#eee8da}
+body{min-height:100svh;background:radial-gradient(ellipse at 50% 0,#30313a,#101218 70%)}
+button,input{font:inherit}button{cursor:pointer}
+.app{width:min(100%,1050px);margin:auto;padding:12px 14px 24px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 2px 14px}
+.brand{font-family:Georgia,serif;letter-spacing:.16em;color:#d5bd8a;font-size:12px}.version{font-size:10px;color:#82858d}
+h1{font:500 clamp(19px,4vw,27px) Georgia,serif;letter-spacing:.08em;margin:5px 0 0}
+.top-actions{display:flex;gap:7px}.smallbtn,.roomtab,.action{border:1px solid #5c5548;background:#1d2028;color:#e8dfcc;border-radius:7px;padding:8px 11px;font-size:12px}
+.smallbtn:active,.roomtab:active,.action:active{transform:translateY(1px)}
+.scene-wrap{border:1px solid #655943;background:#17191e;padding:7px;border-radius:10px;box-shadow:0 15px 45px #0008}
+.scene{position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;background:#302b28;border-radius:5px;isolation:isolate}
+.wall{position:absolute;inset:0 0 25%;background:linear-gradient(90deg,#282629,#4a3b34 48%,#2b292a);border-bottom:9px solid #211d1b}
+.wall:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 15%,#ffffff08 15.2% 15.5%)}
+.floor{position:absolute;inset:75% 0 0;background:repeating-linear-gradient(0deg,#3a2921 0 4px,#241c19 5px 7px),repeating-linear-gradient(90deg,transparent 0 24%,#171412 24.2% 24.6%);transform:perspective(220px) rotateX(4deg);transform-origin:top}
+.ceiling{position:absolute;inset:0 0 auto;height:7%;background:#171719;border-bottom:3px solid #66513a}
+.window{position:absolute;left:7%;top:12%;width:20%;height:48%;border:8px solid #201d1a;background:linear-gradient(#182435,#586276 58%,#20212a);box-shadow:inset 0 0 0 3px #9c8154,0 5px 12px #0009}
+.window:before,.window:after{content:"";position:absolute;background:#30251d}.window:before{width:5px;height:100%;left:50%}.window:after{height:5px;width:100%;top:50%}
+.curtain{position:absolute;left:5%;top:9%;width:24%;height:53%;border-left:8px solid #563b32;border-right:8px solid #563b32;pointer-events:none}
+.shelf{position:absolute;left:34%;top:12%;width:37%;height:54%;background:linear-gradient(90deg,#211a16,#4a3023 10%,#38271e 90%,#1c1715);border:8px solid #241a15;box-shadow:0 8px 12px #0009}
+.shelf:before{content:"";position:absolute;inset:31% 0 auto;height:8px;background:#171310;box-shadow:0 1px 0 #87603e,0 calc(var(--shelf,1)*0px) 0 transparent}
+.books{position:absolute;inset:5% 4%;display:grid;grid-template-columns:repeat(9,1fr);gap:3px;align-items:end}
+.book{height:90%;border:1px solid #100e0d;border-radius:2px 2px 0 0;background:#70412e;box-shadow:inset 2px 0 #ffffff19}.book:nth-child(3n){height:75%;background:#9a7948}.book:nth-child(4n){height:82%;background:#33433e}.book:nth-child(5n){height:67%;background:#744f63}
+.shelf-row{position:absolute;left:0;right:0;height:7px;background:#17120f;box-shadow:0 2px 0 #87603e}.shelf-row.one{top:32%}.shelf-row.two{top:66%}
+.desk{position:absolute;left:34%;bottom:14%;width:40%;height:20%;background:linear-gradient(#64432e,#3b271d);border:5px solid #241912;box-shadow:0 8px 9px #0009}
+.desk:before{content:"";position:absolute;left:-4%;right:-4%;top:-12px;height:15px;background:#79583b;border:2px solid #241912}
+.desk:after{content:"";position:absolute;left:10%;right:10%;top:25%;height:65%;border-left:6px solid #211811;border-right:6px solid #211811}
+.lamp{position:absolute;left:65%;top:56%;width:7%;height:14%;background:linear-gradient(90deg,#33251c,#b28c55,#33251c);clip-path:polygon(45% 0,55% 0,70% 65%,100% 70%,100% 78%,0 78%,0 70%,30% 65%)}
+.clock{position:absolute;right:12%;top:13%;width:12%;aspect-ratio:1;border:7px solid #251b16;border-radius:50%;background:#d3c39b;box-shadow:0 4px 10px #0009}
+.clock:before{content:"";position:absolute;left:49%;top:19%;height:33%;width:3px;background:#30251a;transform:rotate(35deg);transform-origin:bottom}.clock:after{content:"";position:absolute;left:50%;top:49%;height:30%;width:2px;background:#30251a;transform:rotate(-90deg);transform-origin:top}
+.painting{position:absolute;right:10%;top:42%;width:14%;height:23%;border:7px solid #241a14;background:linear-gradient(135deg,#313b40,#7d715c 48%,#262a31);box-shadow:0 4px 9px #0009}
+.rug{position:absolute;left:28%;bottom:2%;width:48%;height:17%;background:repeating-linear-gradient(90deg,#5a3029 0 8px,#7c5140 9px 11px);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);opacity:.85}
+.hotspot{position:absolute;border:0;background:transparent;z-index:5;padding:0}
+.debug .hotspot{outline:2px solid #ff3434;background:#ff242433}
+.hotspot:focus-visible{outline:2px dashed #f7d47c}
+.scene-label{position:absolute;left:12px;bottom:10px;color:#eee1c6;background:#17130dcc;padding:5px 9px;border:1px solid #8c7651;font:12px Georgia,serif;letter-spacing:.12em;z-index:4}
+.hud{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 2px 8px}
+.roomname{font:17px Georgia,serif;color:#e5d3ad}.hint{font-size:11px;color:#a8a5a0;margin-top:3px}
+.progress{font-size:11px;color:#c7ad7b;white-space:nowrap}
+.rooms{display:flex;gap:6px;overflow-x:auto;padding:7px 1px 10px;scrollbar-width:thin}
+.roomtab{white-space:nowrap;opacity:.48}.roomtab.active{opacity:1;border-color:#c4a66c;color:#f3dba8;background:#332b20}.roomtab.unlocked{opacity:.9}
+.panel{border:1px solid #4d4639;background:#171a21;border-radius:8px;padding:12px;margin-top:7px}
+.panel-title{font-size:11px;letter-spacing:.12em;color:#bda16d;margin-bottom:8px}
+.clues{display:flex;gap:7px;flex-wrap:wrap;min-height:20px}.clue{font-size:11px;color:#d5d0c3;background:#272a30;padding:5px 8px;border-radius:4px}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:18px;z-index:20}.modal.show{display:grid}
+.dialog{width:min(100%,460px);background:#1d2028;border:1px solid #8b754e;border-radius:10px;padding:20px;box-shadow:0 20px 60px #000b}
+.dialog h2{font:20px Georgia,serif;color:#e7d3aa;margin:0 0 12px}.dialog p{font-size:14px;line-height:1.8;color:#ddd6c7;white-space:pre-line}
+.dialog input{width:100%;padding:12px;background:#11141a;border:1px solid #71634c;color:#fff;border-radius:6px;margin:8px 0}
+.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.action.primary{background:#665033;border-color:#c0a16b}
+.feedback{font-size:12px;color:#e6bd78;min-height:18px}
+@media(max-width:600px){.app{padding:8px 9px 18px}.scene-wrap{padding:4px}.scene{aspect-ratio:4/5}.wall{inset:0 0 28%}.floor{inset:72% 0 0}.window{left:5%;top:12%;width:23%;height:42%;border-width:5px}.curtain{left:3%;top:9%;width:27%;height:47%;border-width:6px}.shelf{left:32%;top:14%;width:45%;height:48%;border-width:6px}.desk{left:29%;bottom:13%;width:48%;height:18%}.clock{right:7%;top:13%;width:14%;border-width:5px}.painting{right:6%;top:39%;width:17%;height:20%;border-width:5px}.rug{left:19%;width:62%;height:14%}.hud{grid-template-columns:1fr auto}.roomname{font-size:15px}.smallbtn{padding:7px 8px;font-size:11px}}
+@media(prefers-reduced-motion:no-preference){.dialog{animation:appear .18s ease-out}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}}
+</style>
 </head>
 <body>
-  <main>
-    <div class="eyebrow">A BRAND NEW PROJECT</div>
-    <h1>新しいゲームを準備中</h1>
-    <p>ここからゲームを一から作り直します。<br>画面・操作・物語・謎解きを新しく設計します。</p>
-    <section class="panel">
-      <div class="status">NEW START / 企画・設計段階</div>
-      <p>次に決める内容に合わせて、ゲーム本体を作成します。</p>
-    </section>
-    <div class="version">VERSION 0.1.0</div>
-  </main>
-</body>
-</html>
+<div class="app">
+<header><div><div class="brand">THE LAST ESTATE</div><h1>邸宅脱出</h1></div><div class="top-actions"><button class="smallbtn" id="debugBtn">範囲確認</button><button class="smallbtn" id="resetBtn">最初から</button></div></header>
+<div class="scene-wrap"><div class="scene" id="scene" aria-label="探索画面">
+<div class="ceiling"></div><div class="wall"></div><div class="floor"></div>
+<div class="window"></div><div class="curtain"></div><div class="shelf"><div class="books"><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i></div><div class="shelf-row one"></div><div class="shelf-row two"></div></div>
+<div class="desk"></div><div class="lamp"></div><div class="clock"></div><div class="painting"></div><div class="rug"></div>
+<div class="scene-label" id="sceneLabel">LIBRARY / 01</div>
+<button class="hotspot" style="left:32%;top:12%;width:42%;height:52%" data-object="shelf" aria-label="本棚"></button>
+<button class="hotspot" style="left:7%;top:10%;width:22%;height:52%" data-object="window" aria-label="窓"></button>
+<button class="hotspot" style="left:32%;top:58%;width:44%;height:31%" data-object="desk" aria-label="机"></button>
+<button class="hotspot" style="right:7%;top:10%;width:19%;height:25%" data-object="clock" aria-label="時計"></button>
+<button class="hotspot" style="right:7%;top:38%;width:20%;height:29%" data-object="painting" aria-label="絵画"></button>
+<button class="hotspot" style="left:18%;bottom:0;width:65%;height:19%" data-object="rug" aria-label="敷物"></button>
+</div></div>
+<div class="hud"><div><div class="roomname" id="roomName">01 — 古びた図書室</div><div class="hint" id="roomHint">気になる場所をクリックして調べよう。</div></div><div class="progress" id="progress">手掛かり 0 / 5</div></div>
+<nav class="rooms" id="rooms" aria-label="部屋の移動"></nav>
+<section class="panel"><div class="panel-title">COLLECTED RECORDS / 記録</div><div class="clues" id="clues"><span class="hint">まだ記録はありません。</span></div></section>
+<div class="version">BUILD 0.2.0 · 新規制作版</div>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog"><h2 id="dialogTitle"></h2><p id="dialogText"></p><div id="answerArea"></div><div class="feedback" id="feedback"></div><div class="dialog-actions"><button class="action" id="closeBtn">閉じる</button><button class="action primary" id="submitBtn" hidden>決定</button></div></div></div>
+<script>
+const roomData=[
+ {name:"古びた図書室",label:"LIBRARY / 01",hint:"静かな図書室。まずは本棚や机を調べてみよう。",code:"314",next:"客室",items:{
+ shelf:["本棚","背表紙の色あせた本が並んでいる。\n赤い本は左から3冊目、青い本は1冊目、緑の本は4冊目。順番を覚えておこう。","本棚の記録を手に入れた。"],
+ window:["窓","窓は固く閉ざされている。外は深い霧で、屋敷の外観すら見えない。",""],
+ desk:["机","机の上に古いメモがある。\n『色の順ではなく、時計が示す順に並べよ』\n引き出しには小さな鍵穴がある。","机のメモを記録した。"],
+ clock:["古時計","時計は3時14分で止まっている。秒針だけがかすかに揺れている。","時計の記録を手に入れた。"],
+ painting:["肖像画","屋敷の主人らしき人物の肖像画。額の裏に小さく『最初の部屋を忘れるな』と書かれている。","肖像画の言葉を記録した。"],
+ rug:["敷物","端が少しめくれている。床板に古い傷があるが、今は何も見つからない。",""]
+ }},
+ {name:"客室",label:"GUEST ROOM / 02",hint:"客人のための部屋。整いすぎた家具が不自然だ。",code:"4261",items:{
+ bed:["ベッド","枕の下に短い手紙がある。\n『眠る前に、窓辺の花を数えた。四輪だった』","手紙を記録した。"],
+ dresser:["鏡台","引き出しには空の香水瓶が二つ。鏡には数字のような曇り跡が残っている。",""],
+ window:["窓辺","花瓶には枯れた花が六輪。花瓶の底に小さく『二番目』と刻まれている。","窓辺の記録を手に入れた。"],
+ painting:["風景画","穏やかな海の絵。裏には何もない。額縁に『美しいものが真実とは限らない』と刻まれている。",""]
+ }},
+ {name:"食堂",label:"DINING ROOM / 03",hint:"食卓に残された配置には、何か意味がありそうだ。",code:"2513",items:{
+ table:["長い食卓","皿が四枚並んでいる。ナイフの向きは左、右、右、左。","食卓の記録を手に入れた。"],
+ cabinet:["食器棚","銀のカップが三つ。底にはそれぞれ違う紋章が刻まれている。",""],
+ chandelier:["シャンデリア","灯りは消えている。飾りの数を数えると、左右で数が違う。",""],
+ portrait:["家族の肖像","主人の隣に立つ人物の顔だけ、布で隠されている。",""]
+ }},
+ {name:"主人の部屋",label:"MASTER STUDY / 04",hint:"屋敷の主人が使っていた部屋。脱出の鍵はここにあるかもしれない。",code:"1984",items:{
+ desk:["主人の机","鍵付きの書類箱がある。机の裏に『この屋敷が建てられた年』と書かれている。","机の記録を手に入れた。"],
+ diary:["日記","最後のページだけが残されている。\n『玄関の扉は、屋敷の記憶を正しい順に並べた者にだけ開く』","日記の記録を手に入れた。"],
+ globe:["地球儀","日本の位置に小さな印。台座には『帰る場所を見失うな』と刻まれている。",""],
+ cabinet:["飾り棚","古いトロフィーが並ぶ。どれも同じ形で、年号だけが異なる。",""]
+ }},
+ {name:"玄関",label:"ENTRANCE / FINAL",hint:"最後の扉。集めた記録を使って、最後の謎を解こう。",code:"5307",items:{
+ door:["大扉","重厚な扉には四桁の入力盤がある。\nこれまでの部屋で見つけた記録を思い出そう。",""],
+ mirror:["壁の鏡","鏡には自分の姿ではなく、これまで通った部屋が順番に映っている。",""],
+ stand:["傘立て","古い傘が一本。持ち手に『出口は始まりの反対側』と刻まれている。",""],
+ clock:["玄関時計","針は止まっている。図書室の時計と同じ意匠だ。",""]
+ }}
+];
+const roomObjects=[
+ {shelf:"本棚",window:"窓",desk:"机",clock:"古時計",painting:"肖像画",rug:"敷物"},
+ {bed:"ベッド",dresser:"鏡台",window:"窓辺",painting:"風景画"},
+ {table:"長い食卓",cabinet:"食器棚",chandelier:"シャンデリア",portrait:"家族の肖像"},
+ {desk:"主人の机",diary:"日記",globe:"地球儀",cabinet:"飾り棚"},
+ {door:"大扉",mirror:"壁の鏡",stand:"傘立て",clock:"玄関時計"}
+];
+let current=0,unlocked=0,records=new Set(),debug=false,solved=false;
+const $=id=>document.getElementById(id);
+function renderRoom(){
+ const r=roomData[current];$("roomName").textContent=String(current+1).padStart(2,"0")+" — "+r.name;$("sceneLabel").textContent=r.label;$("roomHint").textContent=r.hint;$("progress").textContent="手掛かり "+records.size+" / 5";
+ $("rooms").innerHTML=roomData.map((x,i)=>'<button class="roomtab '+(i===current?'active ':'')+(i<=unlocked?'unlocked':'')+'" data-room="'+i+'" '+(i>unlocked?'disabled':'')+'>'+(i<=unlocked?'':'🔒 ')+(i+1)+'. '+x.name+'</button>').join("");
+ $("rooms").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{current=Number(b.dataset.room);renderRoom();}));
+ $("clues").innerHTML=records.size?[...records].map(x=>'<span class="clue">'+x+'</span>').join(""):'<span class="hint">まだ記録はありません。</span>';
+ const scene=$("scene");scene.classList.toggle("debug",debug);
+ scene.querySelectorAll(".hotspot").forEach(b=>b.remove());
+ const positions={
+ shelf:["32%","12%","42%","52%"],window:["7%","10%","22%","52%"],desk:["32%","58%","44%","31%"],clock:["74%","10%","19%","25%"],painting:["73%","38%","20%","29%"],rug:["18%","81%","65%","19%"],
+ bed:["18%","48%","64%","34%"],dresser:["8%","25%","25%","48%"],cabinet:["65%","15%","27%","50%"],chandelier:["34%","4%","34%","28%"],table:["18%","54%","65%","31%"],portrait:["72%","18%","20%","32%"],diary:["34%","56%","38%","27%"],globe:["65%","48%","22%","25%"],door:["35%","20%","38%","68%"],mirror:["8%","16%","22%","36%"],stand:["74%","55%","18%","30%"]
+ };
+ for(const key of Object.keys(r.items)){const p=positions[key]||["20%","20%","30%","30%"];const b=document.createElement("button");b.className="hotspot";b.setAttribute("aria-label",roomObjects[current][key]||key);[["left",p[0]],["top",p[1]],["width",p[2]],["height",p[3]]].forEach(([k,v])=>b.style[k]=v);b.addEventListener("click",()=>inspect(key));scene.appendChild(b);}
+}
+function openDialog(title,text,answer=false){$("dialogTitle").textContent=title;$("dialogText").textContent=text;$("answerArea").innerHTML=answer?'<input id="answerInput" inputmode="numeric" maxlength="4" placeholder="4桁の数字" aria-label="答え">':'';$("feedback").textContent="";$("submitBtn").hidden=!answer;$("modal").classList.add("show");if(answer)setTimeout(()=>$("answerInput")?.focus(),50);}
+function closeDialog(){$("modal").classList.remove("show")}
+function inspect(key){
+ const r=roomData[current],item=r.items[key];if(!item)return;
+ openDialog(item[0],item[1]);
+ if(item[2]){records.add(item[0]);renderRoom();}
+ if(current===4&&key==="door"){$("submitBtn").hidden=false;$("answerArea").innerHTML='<input id="answerInput" inputmode="numeric" maxlength="4" placeholder="4桁の数字">';}
+}
+function submit(){
+ const value=$("answerInput")?.value.trim();if(!value){$("feedback").textContent="数字を入力してね。";return}
+ if(value!==roomData[current].code){$("feedback").textContent="違うようだ。手掛かりをもう一度調べよう。";return}
+ if(current===4){solved=true;openDialog("脱出成功","玄関の大扉がゆっくりと開いた。\n霧の向こうに、外の世界が広がっている。\n\nTHE END — 脱出成功");$("submitBtn").hidden=true;return}
+ unlocked=Math.max(unlocked,current+1);records.add(roomData[current].name+"の謎を解いた");closeDialog();renderRoom();openDialog("新しい部屋が開いた",roomData[current].name+"の扉が開いた。\n次の部屋へ進めるようになった。");
+}
+$("closeBtn").addEventListener("click",closeDialog);$("submitBtn").addEventListener("click",submit);$("resetBtn").addEventListener("click",()=>{if(confirm("進行状況をリセットして最初から始めますか？")){current=0;unlocked=0;records.clear();solved=false;renderRoom();closeDialog();}});
+$("debugBtn").addEventListener("click",()=>{debug=!debug;$("debugBtn").textContent=debug?"範囲を隠す":"範囲確認";$("scene").classList.toggle("debug",debug)});
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeDialog()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDialog();if(e.key==="Enter"&&$("modal").classList.contains("show")&&!$("submitBtn").hidden)submit()});
+renderRoom();
+</script>
+</body></html>
