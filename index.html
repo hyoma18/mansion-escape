@@ -66,7 +66,7 @@ h1{font:500 clamp(19px,4vw,27px) Georgia,serif;letter-spacing:.08em;margin:5px 0
 </head>
 <body>
 <div class="app">
-<header><div><div class="brand">THE LAST ESTATE</div><h1>邸宅脱出</h1></div><div class="top-actions"><button class="smallbtn" id="debugBtn">範囲確認</button><button class="smallbtn" id="resetBtn">最初から</button></div></header>
+<header><div><div class="brand">THE LAST ESTATE</div><h1>邸宅脱出</h1></div><div class="top-actions"><button class="smallbtn" id="debugBtn">範囲を隠す</button><button class="smallbtn" id="resetBtn">最初から</button></div></header>
 <div class="scene-wrap"><div class="scene" id="scene" aria-label="探索画面">
 <div class="ceiling"></div><div class="wall"></div><div class="floor"></div>
 <div class="window"></div><div class="curtain"></div><div class="shelf"><div class="books"><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i></div><div class="shelf-row one"></div><div class="shelf-row two"></div></div>
@@ -82,7 +82,7 @@ h1{font:500 clamp(19px,4vw,27px) Georgia,serif;letter-spacing:.08em;margin:5px 0
 <div class="hud"><div><div class="roomname" id="roomName">01 — 古びた図書室</div><div class="hint" id="roomHint">気になる場所をクリックして調べよう。</div></div><div style="display:flex;align-items:center;gap:8px"><div class="progress" id="progress">手掛かり 0 / 5</div><button class="smallbtn" id="puzzleBtn">謎に挑戦</button></div></div>
 <nav class="rooms" id="rooms" aria-label="部屋の移動"></nav>
 <section class="panel"><div class="panel-title">COLLECTED RECORDS / 記録</div><div class="clues" id="clues"><span class="hint">まだ記録はありません。</span></div></section>
-<div class="version">BUILD 0.2.1 · 新規制作版</div>
+<div class="version">BUILD 0.2.2 · 当たり判定表示</div>
 </div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"><div class="dialog"><h2 id="dialogTitle"></h2><p id="dialogText"></p><div id="answerArea"></div><div class="feedback" id="feedback"></div><div class="dialog-actions"><button class="action" id="closeBtn">閉じる</button><button class="action primary" id="submitBtn" hidden>決定</button></div></div></div>
 <script>
@@ -127,7 +127,7 @@ const roomObjects=[
  {desk:"主人の机",diary:"日記",globe:"地球儀",cabinet:"飾り棚"},
  {door:"大扉",mirror:"壁の鏡",stand:"傘立て",clock:"玄関時計"}
 ];
-let current=0,unlocked=0,records=new Set(),debug=false,solved=false;
+let current=0,unlocked=0,records=new Set(),debug=true,solved=false;
 const $=id=>document.getElementById(id);
 function renderRoom(){
  const r=roomData[current];$("roomName").textContent=String(current+1).padStart(2,"0")+" — "+r.name;$("sceneLabel").textContent=r.label;$("roomHint").textContent=r.hint;$("progress").textContent="手掛かり "+records.size+" / 5";
